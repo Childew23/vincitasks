@@ -17,6 +17,7 @@ Dépôt :
 ![Preuve des passages sans cache](image-5.png)
 ![Preuve des passages avec cache](image-6.png)
 - Cassage de tests : ![Là où ça a cassé pour la CI](image-4.png), il y a eu plusieurs secondes entre mon push et quand j'ai su que le test échouait, la durée est important parce que ça prend plus de temps quand il y a une erreur en terme de vérification.
+![Merge impossible quand ça passe pas les tests](image-7.png)
 
 - Difficultés rencontrées :
 
