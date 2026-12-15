@@ -15,6 +15,7 @@ Dépôt :
 - Durée du pipeline avant / après cache :
 ![Preuves de la durée pipeline](image-3.png), le job prend 8s et le pip install prend 4s
 ![Preuve des passages sans cache](image-5.png)
+![Preuve des passages avec cache](image-6.png)
 - Cassage de tests : ![Là où ça a cassé pour la CI](image-4.png), il y a eu plusieurs secondes entre mon push et quand j'ai su que le test échouait, la durée est important parce que ça prend plus de temps quand il y a une erreur en terme de vérification.
 
 - Difficultés rencontrées :
