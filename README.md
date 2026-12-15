@@ -1,3 +1,6 @@
+![CI](https://github.com/Childew23/vincitasks/actions/workflows/ci.yml/
+badge.svg)
+
 # VinciTasks
 
 API de gestion de tâches utilisée comme fil rouge du module **CI/CD – M1** (Mastère DevOps, Sup de Vinci 2026-2027).
