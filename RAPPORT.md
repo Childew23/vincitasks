@@ -9,6 +9,8 @@ Dépôt :
 
 - Règles de protection choisies et justification :
 ![Règles de protection choisies](image-2.png)
+
+(J'ai changé les règles entre temps pour pouvoir avancer sur les TP pour continuer le TP seul)
 - Preuve du refus de push direct (capture) :
 ![Preuve du refus du push direct sur main](image-1.png)
 - Durée du pipeline avant / après cache :
