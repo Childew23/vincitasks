@@ -1,5 +1,4 @@
-![CI](https://github.com/Childew23/vincitasks/actions/workflows/ci.yml/
-badge.svg)
+![CI](https://github.com/Childew23/vincitasks/actions/workflows/ci.yml/badge.svg)
 
 # VinciTasks
 
