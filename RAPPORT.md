@@ -12,6 +12,7 @@ Dépôt :
 - Preuve du refus de push direct (capture) :
 ![Preuve du refus du push direct sur main](image-1.png)
 - Durée du pipeline avant / après cache :
+![Preuves de la durée pipeline](image-3.png)
 - Difficultés rencontrées :
 
 ## Jour 2 – Build, versionnement et déploiement continu
