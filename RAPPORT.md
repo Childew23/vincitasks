@@ -4,8 +4,13 @@ Nom(s) :
 Dépôt :
 
 ## Jour 1 – Contrôle des changements et premier pipeline
+
+![Résultat des tests qui fonctionnent](image.png)
+
 - Règles de protection choisies et justification :
+![Règles de protection choisies](image-2.png)
 - Preuve du refus de push direct (capture) :
+![Preuve du refus du push direct sur main](image-1.png)
 - Durée du pipeline avant / après cache :
 - Difficultés rencontrées :
 
