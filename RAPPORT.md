@@ -63,6 +63,12 @@ On constate que l'image slim est plus légère et elle prend moins de temps à b
 Étape 8 :
 C'est un incrément mineur car le fonctionnement ne change pas et qu'on ajoute juste le champ priorité.
 
+![GitHub Release](image-23.png)
+
+À 23h14 je souhaite faire un rollback sur la version 1.0.0 car je constate un soucis avec la version 1.1.0, elle se finit à 23h14. Le temps de restauration a pris 22 secondes. Pour raccourcir le temps on peut supprimer les étapes inutiles dans les jobs de déploiments et utiliser un cache de registre persistant pour que ça soit plus rapide.
+![Durée du rollback](image-25.png)
+![Smoke test](image-24.png)
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
