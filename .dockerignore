@@ -1,11 +1,7 @@
 .git
-.gitignore
+.github
 .venv
-venv
 __pycache__
-*.pyc
-*.pyo
-tests
 *.db
-.pytest_cache
-.ruff_cache
+tests
+RAPPORT.md
