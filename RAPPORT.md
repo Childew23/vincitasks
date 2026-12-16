@@ -53,6 +53,10 @@ On constate que l'image slim est plus légère et elle prend moins de temps à b
 Étape 6:
 ![Nouvelle version CD](image-18.png)
 
+Étape 7:
+![CI-CD](image-19.png)
+
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
