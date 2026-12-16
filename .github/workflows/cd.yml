@@ -15,7 +15,7 @@ jobs:
     name: Image build and push
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.meta.outputs.version }}
+      version: ${{ steps.meta.outputs.version || 'dev' }}
       image_ref: ghcr.io/${{ steps.repo.outputs.lowercase }}@${{ steps.push.outputs.digest }}
 
     steps:
@@ -54,7 +54,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            APP_VERSION=${{ steps.meta.outputs.version }}
+            APP_VERSION=${{ steps.meta.outputs.version || 'dev' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -79,10 +79,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy container (recette)
-        run: bash ./scripts/deploy.sh "${{ needs.image.outputs.image_ref }}" recette
+        run: bash ./scripts/deploy.sh recette "${{ needs.image.outputs.image_ref }}"
 
       - name: Smoke test
-        run: bash ./scripts/smoke-test.sh
+        run: bash ./scripts/smoke-test.sh "${{ needs.image.outputs.version }}"
 
   deploy-production:
     name: Deploy Production
@@ -105,10 +105,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy container (production)
-        run: bash ./scripts/deploy.sh "${{ needs.image.outputs.image_ref }}" production
+        run: bash ./scripts/deploy.sh production "${{ needs.image.outputs.image_ref }}"
 
       - name: Smoke test
-        run: bash ./scripts/smoke-test.sh
+        run: bash ./scripts/smoke-test.sh "${{ needs.image.outputs.version }}"
 
       - name: Write deployment summary
         run: |
