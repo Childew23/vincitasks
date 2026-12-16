@@ -53,9 +53,15 @@ On constate que l'image slim est plus légère et elle prend moins de temps à b
 Étape 6:
 ![Nouvelle version CD](image-18.png)
 
+
 Étape 7:
 ![CI-CD](image-19.png)
+![Déploiement recette et production](image-20.png)
+![Demande d'approuvement pour la production](image-21.png)
+![Déploiement en production](image-22.png)
 
+Étape 8 :
+C'est un incrément mineur car le fonctionnement ne change pas et qu'on ajoute juste le champ priorité.
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
