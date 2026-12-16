@@ -14,6 +14,10 @@ jobs:
   image:
     name: Image build and push
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      image_ref: ${{ steps.meta.outputs.tags }}@${{ steps.push.outputs.digest }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,6 +42,7 @@ jobs:
             type=semver,pattern={{version}}
 
       - name: Build and Push Docker image
+        id: push
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -48,3 +53,65 @@ jobs:
             APP_VERSION=${{ steps.meta.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy-recette:
+    name: Deploy Recette
+    needs: image
+    runs-on: ubuntu-latest
+    environment: recette
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy container (recette)
+        run: ./deploy.sh "${{ needs.image.outputs.image_ref }}" recette
+
+      - name: Run smoke test
+        run: ./smoke-test.sh
+
+  deploy-production:
+    name: Deploy Production
+    needs: [image, deploy-recette]
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy container (production)
+        run: ./deploy.sh "${{ needs.image.outputs.image_ref }}" production
+
+      - name: Run smoke test
+        run: ./smoke-test.sh
+
+      - name: Write deployment summary
+        run: |
+          {
+            echo "## Déploiement en production"
+            echo "- **Image :** \`${{ needs.image.outputs.image_ref }}\`"
+            echo "- **Version :** \`${{ needs.image.outputs.version }}\`"
+            echo "- **Commit :** \`${{ github.sha }}\`"
+            echo "- **Auteur :** @${{ github.actor }}"
+          } >> "$GITHUB_STEP_SUMMARY"

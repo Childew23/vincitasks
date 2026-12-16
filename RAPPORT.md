@@ -1,7 +1,7 @@
 # Rapport de TP – CI/CD M1
 
-Nom(s) :
-Dépôt :
+Nom(s) : KHUTH Childéric
+Dépôt : https://github.com/Childew23/vincitasks/
 
 ## Jour 1 – Contrôle des changements et premier pipeline
 
@@ -39,8 +39,19 @@ Différence de taille entre l'image slim et l'image complète :
 ![Version complète](image-12.png)
 On constate que l'image slim est plus légère et elle prend moins de temps à build
 
+Étape 3 :
+![cd.yml](image-16.png)
 
+Étape 4 :
+![Preuve du package](image-13.png)
+![Preuve de la réussite du CD](image-14.png)
+![Preuve du sha pour la version du CD](image-15.png)
 
+Étape 5:
+![Différents environnements](image-17.png)
+
+Étape 6:
+![Nouvelle version CD](image-18.png)
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
