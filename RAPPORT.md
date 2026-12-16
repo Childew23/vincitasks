@@ -23,6 +23,25 @@ Dépôt :
 
 ## Jour 2 – Build, versionnement et déploiement continu
 
+- Étape 1 :
+On créé un dockerfile multistage
+![Dockerfile multistage](image-9.png)
+
+- Étape 2 :
+On vérifie si l'image a bien été build et on le lance
+![L'image a bien été build](image-10.png)
+
+On vérifie si l'image a bien été build correctement en checkant avec health et en regardant si l'utilisateur est non root 
+![Test en local de l'application le résultat attendu est correct](image-8.png)
+
+Différence de taille entre l'image slim et l'image complète :
+![Version slim](image-11.png)
+![Version complète](image-12.png)
+On constate que l'image slim est plus légère et elle prend moins de temps à build
+
+
+
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
