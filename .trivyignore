@@ -1,0 +1,14 @@
+# ==============================================================================
+# Fichier .trivyignore — Gestion des exceptions de vulnérabilités (Règle R8)
+# ==============================================================================
+# Aucune vulnérabilité active n'est ignorée à ce jour (toutes les CVE détectées
+# disposaient d'un correctif et ont été résolues).
+#
+# Exemple commenté illustrant le formalisme obligatoire d'une exception :
+#
+# Identifiant    : CVE-2026-999999 (exemple fictif)
+# Justification  : Faux positif / composant non exposé (fonctionnalité QUIC désactivée en production, aucun correctif upstream disponible à ce jour).
+# Validé par     : Childéric Khuth (Tech Lead / AppSec)
+# Date création  : 2026-12-17
+# Date expiration: 2027-01-16 (30 jours maximum conformément à la règle R8)
+# #CVE-2026-999999 exp:2027-01-16
