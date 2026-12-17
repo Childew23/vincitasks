@@ -11,6 +11,9 @@ ENV APP_VERSION=${APP_VERSION} \
     PYTHONUNBUFFERED=1 \
     VINCITASKS_DB=/tmp/vincitasks.db
 WORKDIR /app
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=build /install /usr/local
 COPY app/ app/
 COPY wsgi.py .

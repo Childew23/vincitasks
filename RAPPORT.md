@@ -102,4 +102,13 @@ Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on 
 
 ![Leak detected](image-27.png)
 
+![tests qui échouent](image-28.png)
+
+![tests qui échouent 2](image-29.png)
+
+![tests qui échouent 3](image-30.png)
+
+![tests qui passent](image-31.png)
+![test bandit qui passent](image-32.png)
+
 ## Jour 4 – DAST, non-régression, performance du pipeline
