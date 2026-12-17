@@ -71,4 +71,30 @@ C'est un incrément mineur car le fonctionnement ne change pas et qu'on ajoute j
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
+| Fichier et ligne | Règle gitleaks | Vrai secret ou faux positif ? | Justification |
+| :---: | :---: | :---: | :---: |
+| app/config.py:10 | generic-api-key | Vrai secret | La constante STORAGE_SECRET_ACCESS_KEY est contenue en dure |
+| app/config.py:8 | generic-api-key | Vrai secret | La constante STORAGE_SECRET_ACCESS_KEY est contenue en dure |
+
+Les deux outils ne trouvent pas les mêmes choses bandit trouvent plus de choses. Gitleaks analyse le texte brut là où Bandit est un outil SAST
+
+- Quoi faire en premier et dans quel ordre ?
+
+Tant que la clé est active, un attaquant qui a déjà aspiré le dépôt peut l'exploiter, même si le fichier est corrigé dans Git.
+
+On génère une nouvelle clé et on révoque l'ancienne clé. On fait en sorte de charger les secret uniquement via des variables d'environnement. On nettoie l'historique et on met en place des contrôles pre commit pour pas qu'on remette des clés ou des secrets en dur.
+
+- Qui prévenir ?
+
+Il faut contacter l'équipe DevOps, la RSSI, le Lead Dev, la CNIL car c'est les plus concernés en cas de fuite de secrets
+
+- Comment vérifier qu'aucun usage frauduleux n'a eu lieu ?
+
+L'investigation doit commencer du premier commit contenant le secret jusqu'à la confirmation de sa révocation. Il faut analyser les logs GitHub et sur le site s'il n'y a pas d'anomalie mais rien ne nous dit que c'est pas déjà trop tard.
+
+- Faut il réécrire l'historique Git ?
+
+Oui, il le faut car dans les commits contiennent les secrets
+
+
 ## Jour 4 – DAST, non-régression, performance du pipeline
