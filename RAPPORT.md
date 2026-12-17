@@ -102,4 +102,6 @@ Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on 
 
 ![Leak detected](image-27.png)
 
+![Dependabot](image-28.png)
+
 ## Jour 4 – DAST, non-régression, performance du pipeline
