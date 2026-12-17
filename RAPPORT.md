@@ -96,5 +96,9 @@ L'investigation doit commencer du premier commit contenant le secret jusqu'à la
 
 Oui, il le faut car dans les commits contiennent les secrets
 
+![Les tests passent toujours](image-26.png)
+
+
+
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
