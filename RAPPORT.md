@@ -104,4 +104,13 @@ Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on 
 
 ![Dependabot](image-28.png)
 
+![Security failed](image-29.png)
+
+![Bandit failed](image-30.png)
+
+![pip-audit failed](image-31.png)
+
+![Trivy failed 1](image-32.png)
+
+![Trivy failed 2](image-33.png)
 ## Jour 4 – DAST, non-régression, performance du pipeline
