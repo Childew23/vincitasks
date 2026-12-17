@@ -98,7 +98,8 @@ Oui, il le faut car dans les commits contiennent les secrets
 
 ![Les tests passent toujours](image-26.png)
 
+Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on a push plusieurs fois en dur avant dans l'historique git.
 
-
+![Leak detected](image-27.png)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
