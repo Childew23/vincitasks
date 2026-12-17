@@ -4,27 +4,38 @@ on:
   push:
     branches: [main]
     tags:
-      - 'v*.*.*'
+      - "v*.*.*"
 
-permissions:
-  contents: read
-  packages: write
+permissions: {}
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   image:
-    name: Image build and push
+    name: Build & Push Image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     outputs:
-      version: ${{ steps.meta.outputs.version || 'dev' }}
-      image_ref: ghcr.io/${{ steps.repo.outputs.lowercase }}@${{ steps.push.outputs.digest }}
-
+      version: ${{ steps.version.outputs.version }}
+      image_ref: ${{ steps.push.outputs.image_ref }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
-      - name: Lowercase repository name
-        id: repo
-        run: echo "lowercase=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - name: Compute version
+        id: version
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -32,20 +43,20 @@ jobs:
       - name: Login GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          registry: ghcr.io
+          registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Tags
+      - name: Extract Docker metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository }}
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=sha
+            type=sha,prefix=sha-
             type=semver,pattern={{version}}
 
-      - name: Build and Push Docker image
+      - name: Build and push
         id: push
         uses: docker/build-push-action@v6
         with:
@@ -54,9 +65,15 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            APP_VERSION=${{ steps.meta.outputs.version || 'dev' }}
+            APP_VERSION=${{ steps.version.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          outputs: type=image,push=true
+
+      - name: Expose image digest reference
+        run: |
+          REPO_LOWER="${GITHUB_REPOSITORY,,}"
+          echo "image_ref=${{ env.REGISTRY }}/${REPO_LOWER}@${{ steps.push.outputs.digest }}" >> "$GITHUB_OUTPUT"
 
   deploy-recette:
     name: Deploy Recette
@@ -66,75 +83,79 @@ jobs:
     permissions:
       contents: read
       packages: read
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Login GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          registry: ghcr.io
+          registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy container (recette)
         run: bash ./scripts/deploy.sh recette "${{ needs.image.outputs.image_ref }}"
 
-      - name: Smoke test
+      - name: Smoke test (recette)
         run: bash ./scripts/smoke-test.sh "${{ needs.image.outputs.version }}"
 
   deploy-production:
     name: Deploy Production
     needs: [image, deploy-recette]
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: production
     permissions:
       contents: read
       packages: read
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Login GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          registry: ghcr.io
+          registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy container (production)
+        env:
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
         run: bash ./scripts/deploy.sh production "${{ needs.image.outputs.image_ref }}"
 
-      - name: Smoke test
+      - name: Smoke test (production)
         run: bash ./scripts/smoke-test.sh "${{ needs.image.outputs.version }}"
 
       - name: Write deployment summary
         run: |
           {
-            echo "## Déploiement en production"
-            echo "- **Image :** \`${{ needs.image.outputs.image_ref }}\`"
+            echo "## Déploiement en production réussi"
             echo "- **Version :** \`${{ needs.image.outputs.version }}\`"
-            echo "- **Commit :** \`${{ github.sha }}\`"
-            echo "- **Auteur :** @${{ github.actor }}"
+            echo "- **Image (digest) :** \`${{ needs.image.outputs.image_ref }}\`"
           } >> "$GITHUB_STEP_SUMMARY"
-  
+
   release:
     name: Create GitHub Release
-    needs: deploy-production
+    needs: [image, deploy-production]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Create Release
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release create "$TAG_NAME" --title "$TAG_NAME" --generate-notes
