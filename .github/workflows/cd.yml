@@ -21,7 +21,7 @@ jobs:
       packages: write
     outputs:
       version: ${{ steps.version.outputs.version }}
-      image_ref: ${{ steps.push.outputs.image_ref }}
+      image_ref: ${{ steps.digest.outputs.image_ref }}
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -71,10 +71,11 @@ jobs:
           outputs: type=image,push=true
 
       - name: Expose image digest reference
+        id: digest
         run: |
           REPO_LOWER="${GITHUB_REPOSITORY,,}"
           echo "image_ref=${{ env.REGISTRY }}/${REPO_LOWER}@${{ steps.push.outputs.digest }}" >> "$GITHUB_OUTPUT"
-
+          
   deploy-recette:
     name: Deploy Recette
     needs: image
