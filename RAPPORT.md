@@ -9,7 +9,6 @@ Dépôt : https://github.com/Childew23/vincitasks/
 
 - Règles de protection choisies et justification :
 ![Règles de protection choisies](screens/image-2.png)
-(J'ai changé les règles entre temps pour pouvoir avancer sur les TP pour continuer le TP sans avoir besoin d'approbation)
 - Preuve du refus de push direct (capture) :
 ![Preuve du refus du push direct sur main](screens/image-1.png)
 - Durée du pipeline avant / après cache :
