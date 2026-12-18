@@ -154,21 +154,3 @@ Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on 
 | **R9** *(Tests de sécurité dynamiques DAST en recette avant mise en production)* | **non couverte** — Aucun scanner dynamique DAST n'est exécuté contre l'application en cours d'exécution | Absent du pipeline actuel (ni dans `ci.yml`, ni dans `security.yml`) | Aucune preuve DAST produite à ce jour | **Risque résiduel élevé** : les failles visibles uniquement à l'exécution (mauvais en-têtes HTTP, CORS, gestion de session, authentification) ne sont pas testées. **Proposition** : ajouter un job `dast` démarrant le conteneur `vincitasks` en service et lançant **OWASP ZAP Baseline Scan** (`zaproxy/action-baseline`) avant tout déploiement. |
 | **R10** *(Conservation des journaux de pipelines et preuves de contrôle ≥ 90 jours)* | Rétention explicite des artefacts fixée à 90 jours (`retention-days: 90` sur l'artefact SBOM) + conservation par défaut des logs GitHub Actions (90 jours) | Workflow `Security` → job `image` (`retention-days: 90`) et paramètres de rétention du dépôt GitHub | Artefacts `sbom-cyclonedx` disponibles pendant 90 jours et historique des logs d'exécution consultable dans *Actions* | Les logs GitHub Actions standard expirent automatiquement au bout de 90 jours (limite basse de la règle) ; un export externe (SIEM / stockage objet S3) serait nécessaire pour un archivage long terme au-delà de 90 jours. |
 
-## Jour 4 – DAST, non-régression, performance du pipeline
-
-Childéric KHUTH et Lucas GREGORIO
-
-### Étape 1 · DAST avec OWASP ZAP
-
-Le workflow `.github/workflows/dast.yml` exécute un scan dynamique **OWASP ZAP Baseline** contre l'application conteneurisée en recette simulée après chaque exécution réussie du pipeline `CD` (conformément à la règle **R9** de la PSSI).
-
-#### Analyse et arbitrage des alertes détectées
-
-| ID | Alerte ZAP | Sévérité | Décision (`zap-rules.tsv`) | Justification et lien avec la PSSI |
-| :---: | :--- | :---: | :---: | :--- |
-| `10021` | X-Content-Type-Options Header Missing | Low | `FAIL` | Empêche le *MIME-sniffing* côté navigateur. Exigence de durcissement HTTP retenue comme bloquante en recette (**R9**). |
-| `10038` | Content Security Policy (CSP) Header Not Set | Medium | `WARN` | Atténue les attaques XSS (CWE-693), mais `vincitasks` expose principalement une API REST JSON ; conservé en avertissement (**R9**). |
-| `90004` | Cross-Origin-Resource-Policy Header Missing or Invalid | Low | `WARN` | Limite le chargement cross-origin de ressources (`same-origin`), recommandé avant ouverture publique mais non bloquant en recette (**R9**). |
-| `10063` | Permissions Policy Header Not Set | Low | `IGNORE` | Contrôle l'accès aux fonctionnalités navigateur (caméra, micro, GPS) : non pertinent pour une API backend JSON sans interface riche. |
-| `10049` | Storable and Cacheable Content | Informational | `IGNORE` | Alerte informative (niveau 0) : les réponses `/tasks` en recette ne contiennent aucune donnée personnelle ni secret (**R1**, **R9**). |
-
