@@ -16,7 +16,7 @@ Le workflow `.github/workflows/dast.yml` exécute un scan dynamique **OWASP ZAP 
 | `10063` | Permissions Policy Header Not Set | Low | `IGNORE` | Contrôle l'accès aux fonctionnalités navigateur (caméra, micro, GPS) : non pertinent pour une API backend JSON sans interface riche. |
 | `10049` | Storable and Cacheable Content | Informational | `IGNORE` | Alerte informative (niveau 0) : les réponses `/tasks` en recette ne contiennent aucune donnée personnelle ni secret (**R1**, **R9**). |
 
-Capture de ZAP :
+Capture de DAST :
 ![OWASP ZAP Baseline scan](image.png)
 
 Explication du mécanisme IAST :
@@ -38,4 +38,8 @@ Quelles failles de VinciTasks ce test ne pourrait-il pas détecter ? Pourquoi ?
 - Configuration serveur et HTTP (debug=True, 0.0.0.0, en-têtes manquants) : défauts d'exécution et de réponse réseau invisibles pour une sonde SQL (couverts par Bandit et ZAP).
 
 - Failles logiques / contrôle d'accès : absence d'authentification ou de vérification de droits, qui ne déclenche aucune injection dans un puits.
+
+Durée de tous les workflows :
+
+![Durée de tous les workflows](image-2.png)
 
