@@ -23,3 +23,19 @@ Explication du mécanisme IAST :
 
 Le test tests/test_iast.py applique un principe de taint tracking (analyse dynamique par marquage) : il envoie un marqueur distinctif (ZZTAINTZZ) dans les entrées HTTP (POST /tasks, GET /tasks/search, POST /tasks/import). Il instrumente le puits d'exécution SQL (sqlite3 / cursor.execute) en l'encapsulant pendant la requête afin d'intercepter chaque requête SQL exécutée. Si le marqueur se retrouve directement dans la chaîne de requête SQL (au lieu d'être isolé dans les paramètres liés), le test détecte une rupture d'étanchéité du flux de données et signale une injection SQL.
 
+IAST sur la première version du code :
+![pytest fonctionne](<Capture d’écran 2026-12-18 162443.png>)
+
+IAST sur le code du jour 3 :
+![pytest fonctionne](image-1.png)
+
+Quelles failles de VinciTasks ce test ne pourrait-il pas détecter ? Pourquoi ?
+
+- Désérialisation YAML (yaml.load / RCE) : le test instrumente uniquement le puits SQL (sqlite3), pas le parseur PyYAML.
+
+- Secrets codés en dur (app/config.py) : données statiques qui ne proviennent pas d'une entrée marquée ZZTAINTZZ.
+
+- Configuration serveur et HTTP (debug=True, 0.0.0.0, en-têtes manquants) : défauts d'exécution et de réponse réseau invisibles pour une sonde SQL (couverts par Bandit et ZAP).
+
+- Failles logiques / contrôle d'accès : absence d'authentification ou de vérification de droits, qui ne déclenche aucune injection dans un puits.
+
