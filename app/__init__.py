@@ -1,4 +1,5 @@
 """VinciTasks : API de gestion de tâches (fil rouge du module CI/CD M1)."""
+
 from flask import Flask
 
 from app.config import Config
@@ -13,4 +14,14 @@ def create_app(test_config=None):
         app.config.update(test_config)
     init_db(app)
     app.register_blueprint(bp)
+
+    @app.after_request
+    def set_security_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Content-Security-Policy"] = "default-src 'none'"
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+        response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+        return response
+
     return app
