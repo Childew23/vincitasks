@@ -100,6 +100,11 @@ Oui, il le faut car dans les commits contiennent les secrets
 
 Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on a push plusieurs fois en dur avant dans l'historique git.
 
+![SAST Python Bandit](image-34.png)
+![SCA pip audit](image-35.png)
+![Image Scan & SBOM](image-36.png)
+![Image Scan & SBOM 2](image-37.png)
+
 ![Leak detected](image-27.png)
 
 ![tests qui échouent](image-28.png)
@@ -108,7 +113,6 @@ Les tests ne passent pas, car il regarde tout l'historique des commits et qu'on 
 
 ![tests qui échouent 3](image-30.png)
 
-![tests qui passent](image-31.png)
-![test bandit qui passent](image-32.png)
+![Dependabot](image-33.png)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
