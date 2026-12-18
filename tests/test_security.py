@@ -36,6 +36,5 @@ def test_wsgi_no_debug_and_no_bind_all_interfaces():
                     ), "debug=True détecté dans wsgi.py"
                 if kw.arg == "host":
                     assert not (
-                        isinstance(kw.value, ast.Constant)
-                        and kw.value.value == "0.0.0.0"
+                        isinstance(kw.value, ast.Constant) and kw.value.value == "0.0.0.0"
                     ), "host='0.0.0.0' détecté dans wsgi.py"

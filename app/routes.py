@@ -66,11 +66,7 @@ def complete_task(task_id):
 def search_tasks():
     q = request.args.get("q", "")
     # Requête paramétrée pour éviter toute injection SQL
-    rows = (
-        get_db()
-        .execute("SELECT * FROM tasks WHERE title LIKE ?", (f"%{q}%",))
-        .fetchall()
-    )
+    rows = get_db().execute("SELECT * FROM tasks WHERE title LIKE ?", (f"%{q}%",)).fetchall()
     return jsonify([_to_dict(r) for r in rows])
 
 

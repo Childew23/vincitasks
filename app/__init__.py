@@ -1,4 +1,5 @@
 """VinciTasks : API de gestion de tâches (fil rouge du module CI/CD M1)."""
+
 from flask import Flask
 
 from app.config import Config
